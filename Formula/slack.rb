@@ -5,15 +5,15 @@ class Slack < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/denrou/slack/releases/download/v0.24.0/slack-v0.24.0-aarch64-apple-darwin.tar.gz"
-      sha256 "38d876239ff030f6b5fb370f3406cce1a4776a9d7c9da60bc5b49758195f4db1"
+      url "https://github.com/denrou/slack/releases/download/v0.25.0/slack-v0.25.0-aarch64-apple-darwin.tar.gz"
+      sha256 "4422baf9973467d4967a057e74d5c2f132c64246eb340a4381dcee4b67363527"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/denrou/slack/releases/download/v0.24.0/slack-v0.24.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "4048b582ff36906347dab39bb9acc83bc3956b6982e09f658a2f704258790320"
+      url "https://github.com/denrou/slack/releases/download/v0.25.0/slack-v0.25.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "e400565fae302f9a302768f4881578dea53186c814ee4cbd518d8095c7243920"
     end
   end
 
