@@ -5,15 +5,15 @@ class GhPrs < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/denrou/gh-prs/releases/download/v0.21.0/gh-prs-v0.21.0-aarch64-apple-darwin.tar.gz"
-      sha256 "7f5ccad35d8ee43495ac440ea7d417025691aacffb84b8b7a621a1fb62b8e4ee"
+      url "https://github.com/denrou/gh-prs/releases/download/v0.22.0/gh-prs-v0.22.0-aarch64-apple-darwin.tar.gz"
+      sha256 "182b4282630d58d966cbc263d24688e02cd362fb14d6654fd2adf276840c20bd"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/denrou/gh-prs/releases/download/v0.21.0/gh-prs-v0.21.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "6e9af9cd7f6927e7bff724c6b467a2bce0678da976a498d511e946f4f47682bd"
+      url "https://github.com/denrou/gh-prs/releases/download/v0.22.0/gh-prs-v0.22.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "ab4d754697a026cdf5ff1924f10814d35941988d39f3b35e7d037a00f03c5a50"
     end
   end
 
