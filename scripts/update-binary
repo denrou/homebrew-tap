@@ -52,7 +52,10 @@ sha() {
 
 # The url and sha256 lines of one target, inside an on_arm or on_intel block.
 target() {
-  printf '      url "%s"\n      sha256 "%s"' "$base/$name-v$version-$1.tar.gz" "$(sha "$1")"
+  local sum
+  # Explicit: set -e does not reach inside the $(target ...) that calls this.
+  sum="$(sha "$1")" || exit
+  printf '      url "%s"\n      sha256 "%s"' "$base/$name-v$version-$1.tar.gz" "$sum"
 }
 mac="$(target aarch64-apple-darwin)"
 linux="$(target x86_64-unknown-linux-gnu)"
