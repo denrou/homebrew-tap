@@ -59,6 +59,10 @@ jobs:
           # Homebrew 7 refuses to load a formula from an untrusted third-party tap.
           brew trust denrou/tap
 
+      # What brew tap checks on a new Mac: the formula loads on every OS and
+      # CPU, not only the macOS arm64 runner that installs it below.
+      - run: brew readall --os=all --arch=all denrou/tap
+
       - run: brew audit --strict "denrou/tap/$FORMULA"
 
       - run: brew install --verbose "denrou/tap/$FORMULA"
