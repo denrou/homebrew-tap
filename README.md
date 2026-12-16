@@ -15,7 +15,7 @@ brew tap denrou/tap
 brew trust denrou/tap
 ```
 
-slack and gh-prs install the binary of their latest release ([slack](https://github.com/denrou/slack/releases), [gh-prs](https://github.com/denrou/gh-prs/releases)): macOS on Apple Silicon and Linux on x86_64, the two targets their releases build. `brew upgrade` follows the releases of every tool.
+slack and gh-prs install the binary of their latest release ([slack](https://github.com/denrou/slack/releases), [gh-prs](https://github.com/denrou/gh-prs/releases)): macOS on Apple Silicon and Linux on x86_64, the two targets their releases build; on an Intel Mac or an ARM Linux, brew refuses to install them. `brew upgrade` follows the releases of every tool.
 
 ## Coming from denrou/slack, denrou/gh-prs or denrou/ggit
 

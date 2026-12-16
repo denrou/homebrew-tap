@@ -49,8 +49,16 @@ sha() {
   }
   echo "${line%% *}"
 }
-mac_sha="$(sha aarch64-apple-darwin)"
-linux_sha="$(sha x86_64-unknown-linux-gnu)"
+
+# The url and sha256 lines of one target, inside an on_arm or on_intel block.
+target() {
+  local sum
+  # Explicit: set -e does not reach inside the $(target ...) that calls this.
+  sum="$(sha "$1")" || exit
+  printf '      url "%s"\n      sha256 "%s"' "$base/$name-v$version-$1.tar.gz" "$sum"
+}
+mac="$(target aarch64-apple-darwin)"
+linux="$(target x86_64-unknown-linux-gnu)"
 
 # "a", "b" for bin.install, and one version check per binary.
 installed="$(printf '"%s", ' "${binaries[@]}")"
@@ -76,6 +84,10 @@ if [ -n "$skill" ]; then
 "
 fi
 
+# Deliberate: the CPU an OS has no build for gets that OS's one archive, and
+# the arch requirement refuses its install. Homebrew 7 loads each formula of a
+# tap for every OS and CPU when tapping, and refuses the whole tap if one has
+# no url there; brew style takes a url only in a CPU block nested in an OS one.
 cat >"Formula/$name.rb" <<RUBY
 class $class < Formula
   desc "$desc"
@@ -83,16 +95,26 @@ class $class < Formula
   license "MIT"
 
   on_macos do
+    depends_on arch: :arm64
+
     on_arm do
-      url "$base/$name-v$version-aarch64-apple-darwin.tar.gz"
-      sha256 "$mac_sha"
+$mac
+    end
+
+    on_intel do
+$mac
     end
   end
 
   on_linux do
+    depends_on arch: :x86_64
+
+    on_arm do
+$linux
+    end
+
     on_intel do
-      url "$base/$name-v$version-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "$linux_sha"
+$linux
     end
   end
 
